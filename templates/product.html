@@ -3,6 +3,21 @@
 {% block title %}{{ product.brand }} {{ product.model }} · SemperLux{% endblock %}
 
 {% block content %}
-{# T6: ficha completa del producto. #}
-<h1 class="page-title">{{ product.brand }} {{ product.model }}</h1>
+<p class="back-link-row"><a class="back-link" href="{{ url_for('category', slug=product.category_slug) }}"><span aria-hidden="true">←</span> Volver a {{ product.category_name }}</a></p>
+
+<article class="product-detail">
+  <img class="product-image" src="{{ product.image_url }}" alt="{{ product.brand }} {{ product.model }}" fetchpriority="high" decoding="async">
+  <div class="product-summary">
+    <h1 class="page-title">{{ product.brand }} {{ product.model }}</h1>
+    <p class="product-price">{{ product.price_usd | usd }}</p>
+    {% if product.note %}
+    <p class="product-note">{{ product.note }}</p>
+    {% endif %}
+  </div>
+</article>
+
+<section class="product-features" aria-labelledby="features-title">
+  <h2 class="section-title" id="features-title">Características</h2>
+  <p class="product-features-text">{{ product.features_display }}</p>
+</section>
 {% endblock %}

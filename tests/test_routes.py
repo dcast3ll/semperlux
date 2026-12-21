@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+from html import unescape
+
 import pytest
 
 import app as app_module
+import catalog
 
 EXPECTED_NEED_ENTRIES = [
     ("/categoria/mini-ups-dc", "Mini UPS DC", "Siga conectado en todo momento"),
@@ -206,6 +209,46 @@ def test_every_category_link_opens_its_product_page(client):
             assert response.status_code == 200, sku
 
 
+def test_every_product_page_shows_complete_product_data(client):
+    for product in catalog.get_products():
+        response = client.get(f"/producto/{product['sku']}")
+        assert response.status_code == 200, product["sku"]
+        raw_html = response.get_data(as_text=True)
+        html = unescape(raw_html)
+        full_name = f"{product['brand']} {product['model']}"
+
+        assert f"<title>{full_name} · SemperLux</title>" in html
+        assert f'<h1 class="page-title">{full_name}</h1>' in html
+        assert f'href="/categoria/{product["category_slug"]}"' in html
+        assert f"Volver a {product['category_name']}" in html
+        assert f'class="product-price">{app_module.format_usd(product["price_usd"])}</p>' in html
+        assert f'class="product-image" src="{product["image_url"]}" alt="{full_name}"' in html
+        assert 'fetchpriority="high"' in html
+        assert "Características" in html
+        assert f'class="product-features-text">{product["features_display"]}</p>' in html
+
+        product_image = html.split('class="product-image"', 1)[1].split(">", 1)[0]
+        assert 'loading="lazy"' not in product_image
+        if product.get("note"):
+            assert f'class="product-note">{product["note"]}</p>' in html
+        else:
+            assert 'class="product-note"' not in html
+
+        # No cart, checkout or forms anywhere in the product page.
+        assert "<form" not in raw_html
+        for banned in ("carrito", "checkout", "comprar", "añadir al carrito"):
+            assert banned not in raw_html.casefold(), (product["sku"], banned)
+
+
+def test_product_page_escapes_the_long_url_without_forcing_overflow(client):
+    css = client.get("/static/css/app.css").get_data(as_text=True)
+    assert ".product-features-text" in css
+    assert "overflow-wrap: break-word" in css
+    html = client.get("/producto/MINI-003").get_data(as_text=True)
+    assert "https://www.marsriva.com/Products_item_2/161.html" in html
+    assert "Características" in html
+
+
 def test_unknown_category_product_and_route_return_404(client):
     for path in ("/categoria/no-existe", "/producto/NO-EXISTE", "/ruta-inexistente"):
         response = client.get(path)
@@ -254,6 +297,13 @@ def test_static_css_is_served_with_layers_and_tokens(client):
         ".product-card-image",
         ".product-card-title",
         ".product-card-price",
+        ".product-detail",
+        ".product-image",
+        ".product-summary",
+        ".product-price",
+        ".product-note",
+        ".product-features",
+        ".product-features-text",
     ):
         assert selector in css
     assert "@media (min-width: 48rem)" in css
