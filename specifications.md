@@ -18,7 +18,7 @@
 
 ### 1.1 Estado actual de la carpeta
 
-- Repositorio git local con remoto público `https://github.com/dcast3ll/semperlux` (rama `main`). Primera entrega completada: T1 a T9 (skills, `AGENTS.md`, pipeline de datos, esqueleto Flask con tokens, las tres pantallas, la API JSON de lectura, la verificación final y la skill propia con el README completo). Además se aplicó la dirección visual «Foco de luz», inspirada en la plantilla electme y adaptada al tono: cabecera y pie en tinta, CTA y precio del líder en ámbar brillante, bloque líder con foco cálido y tarjetas limpias con realce.
+- Repositorio git local con remoto público `https://github.com/dcast3ll/semperlux` (rama `main`). Primera entrega completada: T1 a T9 (skills, `AGENTS.md`, pipeline de datos, esqueleto Flask con tokens, las tres pantallas, la API JSON de lectura, la verificación final y la skill propia con el README completo). Además se aplicó la dirección visual «Foco de luz», inspirada en la plantilla electme y adaptada al tono: cabecera y pie en tinta, CTA y precio del líder en ámbar brillante, bloque líder con foco cálido y tarjetas limpias con realce. El inicio muestra también los productos agrupados por categoría (cambio aprobado sobre S1).
 - `plan/plan.txt` (20 líneas): boceto con decisiones tomadas, primera entrega y tono.
 - `plan/catalogo-distribuidor-completo-77851744.csv`: 15 productos, 7 columnas, sin celdas vacías; 4 / 5 / 3 / 3 productos por categoría. El boceto lo llama `catalogo-distribuidor.csv`; el archivo real tiene el sufijo `-completo-77851744`.
 - `AGENTS.md`, `.mwgrc` y `skills-lock.json` configuran las reglas para agentes, Modern Web Guidance (Baseline `widely`, sin telemetría) y el lockfile de skills. La skill instalada vive en `.agents/skills/modern-web-guidance/` (fuera de git; se restaura con `npx skills install`).
@@ -26,7 +26,7 @@
 
 ### 1.2 Dentro de la primera entrega
 
-- Pantalla principal con cuatro entradas por necesidad (no por producto).
+- Pantalla principal con cuatro entradas por necesidad y, debajo, los productos agrupados por categoría (S1).
 - Página de categoría: líder grande arriba con precio en dólares visible; resto de la categoría más discreto debajo.
 - Ficha de producto: foto, marca, modelo, precio y texto de `features`. Sin carrito ni checkout.
 - Bloque visible sobre los manuales (escrito y video) en todas las páginas.
@@ -59,7 +59,7 @@
 | Frontend | Definir tokens (paleta, escala de tipos y espacios) antes de escribir clases. El boceto pedía Tailwind con CLI standalone, sin Node; revisado a CSS moderno nativo en D7. |
 | Datos | CSV de 7 columnas: `categoria`, `sku`, `marca`, `modelo`, `precio_usd`, `imagen_url`, `features`. Cuatro categorías. El texto de `features` ya trae lo importante. |
 | Líderes | OLAX D8 PRO de $40; EcoFlow RIVER 2 Max de $540; Aimantex 12W de $6; Aqara T2 de $22, que se vende como kit con hub. |
-| Entrega 1 | Inicio por necesidad (cuatro entradas), categoría con líder destacado, ficha de producto, bloque de manuales y carpetas con datos separados. |
+| Entrega 1 | Inicio por necesidad (cuatro entradas) con los productos agrupados por categoría debajo (revisión posterior, ver S1), categoría con líder destacado, ficha de producto, bloque de manuales y carpetas con datos separados. |
 | Tono | «gente sencilla, no lujo. Se habla del problema, no de la ficha técnica. Nada de casas espectaculares.» Trato formal con toque mínimo de cercanía: usted, frases completas y cuidadas, sin coloquialismos ni chistes; la cercanía se nota al hablar del problema real, no en confianzas ni diminutivos. |
 | Extra fuera del boceto | Aprender la funcionalidad de skills incorporando Modern Web Guidance. |
 
@@ -234,13 +234,13 @@ La frase de `body` proviene del boceto («todos los productos vienen con manual 
 
 ## 4. Especificaciones funcionales (S1–S13)
 
-### S1 — Inicio por necesidad
+### S1 — Inicio por necesidad y productos por categoría
 
 - Ruta `/`.
 - Muestra exactamente cuatro entradas, una por necesidad, en este orden: «Siga conectado en todo momento» (Mini UPS DC), «Mantenga sus equipos con energía» (Estación portátil), «Ilumine su hogar cuando lo necesite» (Bombillo recargable) y «Disfrute de luz inteligente en su hogar» (Bombillo smart RGB). Es el copy positivo y formal aprobado por el responsable; sustituye a las frases del boceto.
 - Cada entrada enlaza a su categoría: `/categoria/mini-ups-dc`, `/categoria/estacion-portatil`, `/categoria/bombillo-recargable`, `/categoria/bombillo-smart-rgb`.
-- El inicio no lista productos individuales ni el catálogo completo; puede mostrar el nombre de la categoría como apoyo discreto.
-- **Aceptación:** 4 enlaces en orden, todos con respuesta 200; navegables con teclado; sin scroll horizontal desde 360 px.
+- Debajo de las cuatro entradas muestra los productos agrupados por categoría, en el mismo orden: un bloque por categoría con su nombre como título enlazado a la página de categoría y sus productos en tarjetas compactas, con el líder primero y marcado con la insignia «Destacado». Cada tarjeta enlaza a la ficha del producto. Es un cambio aprobado por el responsable: el boceto original no listaba productos en el inicio.
+- **Aceptación:** 4 enlaces de necesidad en orden y 4 bloques de categoría en orden con sus 15 productos (4/5/3/3), líder primero y marcado, imágenes con `loading="lazy"`; todos los enlaces abren su página; navegables con teclado; sin scroll horizontal desde 360 px.
 
 ### S2 — Página de categoría
 

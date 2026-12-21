@@ -32,7 +32,17 @@ def create_app() -> Flask:
 
     @app.get("/")
     def index():
-        return render_template("index.html", categories=catalog.get_categories())
+        categories = catalog.get_categories()
+        products_by_category = {}
+        for category in categories:
+            items = catalog.get_products(category["slug"])
+            items.sort(key=lambda product: product["sku"] != category["leader_sku"])
+            products_by_category[category["slug"]] = items
+        return render_template(
+            "index.html",
+            categories=categories,
+            products_by_category=products_by_category,
+        )
 
     @app.get("/categoria/<slug>")
     def category(slug: str):

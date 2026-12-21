@@ -100,15 +100,65 @@ def test_home_shows_four_need_entries_in_order(client):
         positions.append(html.index(f'href="{href}"'))
     assert positions == sorted(positions)
 
-    # The home enters by need, not by product: no product names or catalog.
-    for product_hint in ("D8 PRO", "RIVER 2 Max", "DELTA 2", "Aqara", "EB3A"):
-        assert product_hint not in html
+    # Needs are still the first thing on the page; products come below them.
+    assert html.index('class="needs-nav"') < html.index('class="home-products"')
 
 
 def test_home_need_entries_link_to_existing_categories(client):
     for href, _, _ in EXPECTED_NEED_ENTRIES:
         response = client.get(href)
         assert response.status_code == 200, href
+
+
+def test_home_shows_products_grouped_by_category_in_order(client):
+    html = client.get("/").get_data(as_text=True)
+    assert html.count('class="home-category"') == 4
+
+    chunks = html.split('<section class="home-category"')[1:]
+    assert len(chunks) == 4
+    for chunk, expected in zip(chunks, CATEGORY_EXPECTATIONS):
+        chunk = chunk.split("</section>", 1)[0]
+        assert (
+            f'<h2 class="home-category-title" id="category-{expected["slug"]}-title">'
+            in chunk
+        )
+        assert f'href="/categoria/{expected["slug"]}"' in chunk
+        assert expected["name"] in chunk
+
+        expected_skus = [expected["leader_sku"], *expected["secondary"]]
+        assert chunk.count('class="product-card-link"') == len(expected_skus)
+        positions = []
+        for sku in expected_skus:
+            assert f'href="/producto/{sku}"' in chunk
+            positions.append(chunk.index(f'href="/producto/{sku}"'))
+        assert positions == sorted(positions)
+
+
+def test_home_lists_all_products_with_featured_leaders_and_lazy_images(client):
+    html = client.get("/").get_data(as_text=True)
+    assert html.count('class="product-card-link"') == 15
+    assert html.count("product-card-leader") == 4
+    assert html.count('class="product-card-badge">Destacado</span>') == 4
+
+    segments = html.split('<a class="product-card-link"')[1:]
+    assert len(segments) == 15
+    cards = {}
+    for segment in segments:
+        segment = segment.split("</a>", 1)[0]
+        href = segment.split('href="', 1)[1].split('"', 1)[0]
+        cards[href.rsplit("/", 1)[1]] = segment
+
+    assert set(cards) == {product["sku"] for product in catalog.get_products()}
+    leader_skus = {expected["leader_sku"] for expected in CATEGORY_EXPECTATIONS}
+    for sku, card in cards.items():
+        assert 'loading="lazy"' in card
+        assert 'alt="' in card
+        if sku in leader_skus:
+            assert "product-card-leader" in card
+            assert ">Destacado</span>" in card
+        else:
+            assert "product-card-leader" not in card
+            assert "Destacado" not in card
 
 
 def test_manuals_block_is_visible_on_all_pages(client):
@@ -304,6 +354,11 @@ def test_static_css_is_served_with_layers_and_tokens(client):
         ".product-note",
         ".product-features",
         ".product-features-text",
+        ".home-products",
+        ".home-category-title",
+        ".home-category-link",
+        ".product-card-leader",
+        ".product-card-badge",
     ):
         assert selector in css
     assert "@media (min-width: 48rem)" in css

@@ -4,7 +4,7 @@ Tienda ficticia de productos de energía (mini UPS, estaciones portátiles y bom
 
 ## Estado
 
-Primera entrega completa (T1–T9): inicio por necesidad, página de categoría con líder destacado, ficha de producto, bloque visible de manuales, API JSON de lectura y verificación final. Incluye la dirección visual «Foco de luz»: cabecera y pie en tinta, bloque líder con foco cálido, CTA en ámbar brillante y tarjetas limpias con realce al pasar el cursor. La especificación y el plan viven en [`specifications.md`](./specifications.md); las reglas para agentes, en [`AGENTS.md`](./AGENTS.md).
+Primera entrega completa (T1–T9): inicio por necesidad con los productos agrupados por categoría debajo, página de categoría con líder destacado, ficha de producto, bloque visible de manuales, API JSON de lectura y verificación final. Incluye la dirección visual «Foco de luz»: cabecera y pie en tinta, bloque líder con foco cálido, CTA en ámbar brillante y tarjetas limpias con realce al pasar el cursor. La especificación y el plan viven en [`specifications.md`](./specifications.md); las reglas para agentes, en [`AGENTS.md`](./AGENTS.md).
 
 ## Stack
 

@@ -19,4 +19,19 @@
     {% endfor %}
   </ul>
 </nav>
+
+<div class="home-products">
+  {% for category in categories %}
+  <section class="home-category" aria-labelledby="category-{{ category.slug }}-title">
+    <h2 class="home-category-title" id="category-{{ category.slug }}-title">
+      <a class="home-category-link" href="{{ url_for('category', slug=category.slug) }}">{{ category.name }} <span class="home-category-arrow" aria-hidden="true">→</span></a>
+    </h2>
+    <ul class="product-list">
+      {% for product in products_by_category[category.slug] %}
+      {% include "partials/product_card.html" %}
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+</div>
 {% endblock %}
