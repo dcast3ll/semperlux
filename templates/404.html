@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Página no encontrada · SemperLux{% endblock %}
+
+{% block content %}
+<section class="error-page" aria-labelledby="error-title">
+  <p class="error-code">Error 404</p>
+  <h1 class="page-title" id="error-title">No encontramos esta página</h1>
+  <p class="error-text">Es posible que el enlace haya cambiado o que la dirección esté incompleta. Puede volver al inicio y elegir de nuevo lo que necesita.</p>
+  <p><a class="button" href="{{ url_for('index') }}">Volver al inicio</a></p>
+</section>
+{% endblock %}

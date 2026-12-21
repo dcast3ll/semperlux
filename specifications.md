@@ -18,7 +18,7 @@
 
 ### 1.1 Estado actual de la carpeta
 
-- Repositorio git local con remoto público `https://github.com/dcast3ll/semperlux` (rama `main`). Las tareas T1 y T2 están completadas (skills, `AGENTS.md` y pipeline de datos); el código de la aplicación aún no se ha escrito.
+- Repositorio git local con remoto público `https://github.com/dcast3ll/semperlux` (rama `main`). Las tareas T1, T2 y T3 están completadas (skills, `AGENTS.md`, pipeline de datos y esqueleto Flask con tokens); las pantallas de la primera entrega siguen en construcción (T4–T6).
 - `plan/plan.txt` (20 líneas): boceto con decisiones tomadas, primera entrega y tono.
 - `plan/catalogo-distribuidor-completo-77851744.csv`: 15 productos, 7 columnas, sin celdas vacías; 4 / 5 / 3 / 3 productos por categoría. El boceto lo llama `catalogo-distribuidor.csv`; el archivo real tiene el sufijo `-completo-77851744`.
 - `AGENTS.md`, `.mwgrc` y `skills-lock.json` configuran las reglas para agentes, Modern Web Guidance (Baseline `widely`, sin telemetría) y el lockfile de skills. La skill instalada vive en `.agents/skills/modern-web-guidance/` (fuera de git; se restaura con `npx skills install`).
@@ -385,6 +385,9 @@ La frase de `body` proviene del boceto («todos los productos vienen con manual 
 | `--radius-sm` | `0.25rem` | Detalles pequeños |
 | `--radius-md` | `0.5rem` | Tarjetas y bloques |
 | `--radius-lg` | `0.75rem` | Bloque destacado del líder |
+| `--outline-width` | `3px` | Grosor del anillo de foco |
+| `--outline-offset` | `2px` | Separación del anillo de foco |
+| `--touch-target` | `2.75rem` (44 px) | Altura mínima de controles táctiles |
 
 Ritmo sugerido: márgenes laterales con `--gutter`; separación entre secciones con `--section-gap`; inicio en una columna en móvil y dos en pantallas medianas; productos secundarios en 1–2–3 columnas.
 
@@ -440,6 +443,9 @@ Ritmo sugerido: márgenes laterales con `--gutter`; separación entre secciones 
     --radius-sm: 0.25rem;
     --radius-md: 0.5rem;
     --radius-lg: 0.75rem;
+    --outline-width: 3px;
+    --outline-offset: 2px;
+    --touch-target: 2.75rem;
   }
 }
 ```
@@ -494,6 +500,7 @@ semperlux/
 │       └── app.css              # CSS nativo: @layer + tokens + base + componentes (se edita)
 ├── tests/
 │   ├── test_data.py             # invariantes de datos
+│   ├── test_catalog.py          # capa de acceso a datos (catalog.py)
 │   └── test_routes.py           # páginas y API
 └── plan/                        # boceto original; no se modifica
     ├── plan.txt
@@ -504,7 +511,7 @@ Nota: la ruta real de `modern-web-guidance` es `.agents/skills/modern-web-guidan
 
 **Responsabilidades:**
 
-- `catalog.py`: carga `data/*.json` y expone `get_categories()`, `get_category(slug)`, `get_leader(category)`, `get_product(sku)` y `get_products(category_slug=None)`. No conoce Flask.
+- `catalog.py`: carga `data/*.json` y expone `get_categories()`, `get_category(slug)`, `get_leader(category)`, `get_product(sku)`, `get_products(category_slug=None)` y `get_manuals()`. No conoce Flask.
 - `app.py`: aplicación Flask, rutas `/`, `/categoria/<slug>`, `/producto/<sku>`, registro del blueprint de `api.py`, manejadores de error y filtro Jinja `usd` para formatear precios (`$40`, `$539,99`, `$1.134`).
 - `api.py`: blueprint con prefijo `/api`; serializa lo que devuelve `catalog.py`; no duplica lógica.
 - Plantillas: solo presentación; prohibido leer archivos o parsear CSV.

@@ -4,7 +4,7 @@ Tienda ficticia de productos de energía (mini UPS, estaciones portátiles y bom
 
 ## Estado
 
-En construcción. La primera entrega está planificada en [`specifications.md`](./specifications.md) y las reglas para agentes están en [`AGENTS.md`](./AGENTS.md).
+En construcción. T1–T3 completadas (skills, datos y esqueleto Flask); las pantallas de la primera entrega están en curso. La planificación vive en [`specifications.md`](./specifications.md) y las reglas para agentes en [`AGENTS.md`](./AGENTS.md).
 
 ## Stack previsto
 
@@ -14,7 +14,15 @@ En construcción. La primera entrega está planificada en [`specifications.md`](
 
 ## Puesta en marcha
 
-Pendiente de la primera implementación (T2–T3 del plan). Los comandos quedarán documentados aquí.
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python scripts\build_data.py
+flask --app app run --debug
+```
+
+Pruebas: `python -m pytest`. La documentación completa (API, skills y verificación) se termina en T9.
 
 ## Skills
 
