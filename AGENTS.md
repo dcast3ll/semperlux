@@ -7,7 +7,7 @@
 - Tono formal con trato de usted, frases completas y cuidadas; hablar del problema del cliente, sin lujo ni ficha técnica. Ver S6 en `specifications.md`.
 - Skills del proyecto:
   - `modern-web-guidance`, instalada en `.agents/skills/modern-web-guidance/`: cargar con la herramienta `skill` antes de decidir patrones de HTML/CSS o en cualquier tarea de interfaz; seguir su flujo `search` → `retrieve` y aplicar sus guías.
-  - `semperlux-ui`, propia del proyecto (se crea en T9 en `.opencode/skills/semperlux-ui/`): reglas de interfaz y copy.
+  - `semperlux-ui`, propia del proyecto en `.opencode/skills/semperlux-ui/SKILL.md`: cargar con la herramienta `skill` o `@semperlux-ui` para cualquier cambio de interfaz o copy.
 - Comandos desde la raíz, con el entorno virtual activado: `python scripts\build_data.py`, `flask --app app run --debug`, `python -m pytest`.
 
 This project's Baseline target is Baseline Widely available.

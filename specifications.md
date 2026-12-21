@@ -18,7 +18,7 @@
 
 ### 1.1 Estado actual de la carpeta
 
-- Repositorio git local con remoto público `https://github.com/dcast3ll/semperlux` (rama `main`). Las tareas T1 a T8 están completadas (skills, `AGENTS.md`, pipeline de datos, esqueleto Flask con tokens, las tres pantallas, la API JSON de lectura y la verificación final); queda pendiente la skill propia con el README completo (T9).
+- Repositorio git local con remoto público `https://github.com/dcast3ll/semperlux` (rama `main`). Primera entrega completada: T1 a T9 (skills, `AGENTS.md`, pipeline de datos, esqueleto Flask con tokens, las tres pantallas, la API JSON de lectura, la verificación final y la skill propia con el README completo).
 - `plan/plan.txt` (20 líneas): boceto con decisiones tomadas, primera entrega y tono.
 - `plan/catalogo-distribuidor-completo-77851744.csv`: 15 productos, 7 columnas, sin celdas vacías; 4 / 5 / 3 / 3 productos por categoría. El boceto lo llama `catalogo-distribuidor.csv`; el archivo real tiene el sufijo `-completo-77851744`.
 - `AGENTS.md`, `.mwgrc` y `skills-lock.json` configuran las reglas para agentes, Modern Web Guidance (Baseline `widely`, sin telemetría) y el lockfile de skills. La skill instalada vive en `.agents/skills/modern-web-guidance/` (fuera de git; se restaura con `npx skills install`).
@@ -459,7 +459,7 @@ Antes de definir tokens o arquitectura CSS, consultar en MWG las guías `css`, `
 ```text
 semperlux/
 ├── AGENTS.md                    # reglas del proyecto y Baseline target (MWG)
-├── README.md                    # instalación, comandos y uso (T9)
+├── README.md                    # instalación, comandos, API y skills
 ├── specifications.md            # este documento
 ├── requirements.txt             # Flask (y pytest si se incluyen tests)
 ├── .mwgrc                       # config de MWG: baseline "widely" y telemetría desactivada
@@ -470,7 +470,7 @@ semperlux/
 │       └── modern-web-guidance/ # skill instalada con el CLI de MWG (ruta de compatibilidad que descubre OpenCode)
 ├── .opencode/
 │   └── skills/
-│       └── semperlux-ui/        # skill propia del proyecto (T9)
+│       └── semperlux-ui/        # skill propia del proyecto
 ├── .atl/
 │   └── skill-registry.md        # índice de skills del proyecto (skill-registry)
 ├── app.py                       # aplicación Flask y rutas de páginas
@@ -617,7 +617,7 @@ description: "Trigger: SemperLux UI, template, CSS, tokens, copy. Build or edit 
   - Salida: archivos tocados, comandos ejecutados con resultado observado y especificaciones S cubiertas.
   - Referencias: `specifications.md`, `AGENTS.md`.
 
-El archivo real se crea en T9; puede crearse antes si se quiere practicar.
+El archivo real vive en `.opencode/skills/semperlux-ui/SKILL.md` (con `license: "UNLICENSED"` hasta que el proyecto tenga licencia propia).
 
 ### 7.4 Ruta de aprendizaje
 
