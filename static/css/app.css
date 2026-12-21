@@ -179,6 +179,26 @@
     font-size: var(--text-sm);
     line-height: var(--leading-sm);
   }
+
+  .needs-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .needs-list > li {
+    display: grid;
+  }
+
+  @media (min-width: 48rem) {
+    .needs-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-6);
+    }
+  }
 }
 
 @layer components {
@@ -265,8 +285,86 @@
     font-size: var(--text-lg);
     line-height: var(--leading-lg);
   }
+
+  .need-card-link {
+    display: block;
+    block-size: 100%;
+    color: var(--color-ink);
+    text-decoration: none;
+    border-radius: var(--radius-lg);
+  }
+
+  .need-card {
+    display: flex;
+    block-size: 100%;
+    padding: var(--space-6);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+
+  .need-card-link:hover .need-card {
+    border-color: var(--color-brand);
+  }
+
+  .need-card-header {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+  }
+
+  .need-card-category {
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: var(--leading-sm);
+  }
+
+  .need-card-title {
+    color: var(--color-ink);
+    font-size: var(--text-xl);
+    line-height: var(--leading-xl);
+  }
+
+  .need-card-link:hover .need-card-title {
+    color: var(--color-brand-strong);
+  }
+
+  .manuals-band {
+    background-color: var(--color-accent-soft);
+    border-block: 1px solid var(--color-border);
+  }
+
+  .manuals-band-inner {
+    display: grid;
+    gap: var(--space-2);
+    padding-block: var(--space-8);
+  }
+
+  .manuals-band-title {
+    color: var(--color-ink);
+    font-size: var(--text-xl);
+    line-height: var(--leading-xl);
+  }
+
+  .manuals-band-text {
+    max-width: 68ch;
+    color: var(--color-ink);
+    font-size: var(--text-base);
+    line-height: var(--leading-base);
+  }
 }
 
 @layer utilities {
-  /* Single-purpose helpers live here; kept empty until one is needed. */
+  .visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
 }

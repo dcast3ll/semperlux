@@ -18,7 +18,7 @@
 
 ### 1.1 Estado actual de la carpeta
 
-- Repositorio git local con remoto público `https://github.com/dcast3ll/semperlux` (rama `main`). Las tareas T1, T2 y T3 están completadas (skills, `AGENTS.md`, pipeline de datos y esqueleto Flask con tokens); las pantallas de la primera entrega siguen en construcción (T4–T6).
+- Repositorio git local con remoto público `https://github.com/dcast3ll/semperlux` (rama `main`). Las tareas T1 a T4 están completadas (skills, `AGENTS.md`, pipeline de datos, esqueleto Flask con tokens e inicio por necesidad); las pantallas de categoría y ficha siguen en construcción (T5–T6).
 - `plan/plan.txt` (20 líneas): boceto con decisiones tomadas, primera entrega y tono.
 - `plan/catalogo-distribuidor-completo-77851744.csv`: 15 productos, 7 columnas, sin celdas vacías; 4 / 5 / 3 / 3 productos por categoría. El boceto lo llama `catalogo-distribuidor.csv`; el archivo real tiene el sufijo `-completo-77851744`.
 - `AGENTS.md`, `.mwgrc` y `skills-lock.json` configuran las reglas para agentes, Modern Web Guidance (Baseline `widely`, sin telemetría) y el lockfile de skills. La skill instalada vive en `.agents/skills/modern-web-guidance/` (fuera de git; se restaura con `npx skills install`).

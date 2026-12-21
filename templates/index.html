@@ -1,5 +1,21 @@
 {% extends "base.html" %}
 
 {% block content %}
-{# T4: aquí van las cuatro entradas por necesidad. #}
+<h1 class="visually-hidden">SemperLux</h1>
+<nav class="needs-nav" aria-label="Necesidades">
+  <ul class="needs-list">
+    {% for category in categories %}
+    <li>
+      <a class="need-card-link" href="{{ url_for('category', slug=category.slug) }}">
+        <article class="need-card">
+          <header class="need-card-header">
+            <p class="need-card-category">{{ category.name }}</p>
+            <h2 class="need-card-title">{{ category.need_title | sentence }}</h2>
+          </header>
+        </article>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</nav>
 {% endblock %}

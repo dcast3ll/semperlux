@@ -19,13 +19,25 @@ def format_usd(value: int | float) -> str:
     return f"${integer_part.replace(',', '.')},{decimal_part}"
 
 
+def sentence_case(value: str) -> str:
+    """Upper-case only the first character: 'no me quedo' -> 'No me quedo'."""
+    if not value:
+        return value
+    return value[0].upper() + value[1:]
+
+
 def create_app() -> Flask:
     app = Flask(__name__)
     app.add_template_filter(format_usd, "usd")
+    app.add_template_filter(sentence_case, "sentence")
+
+    @app.context_processor
+    def inject_manuals() -> dict[str, dict[str, str]]:
+        return {"manuals": catalog.get_manuals()}
 
     @app.get("/")
     def index():
-        return render_template("index.html")
+        return render_template("index.html", categories=catalog.get_categories())
 
     @app.get("/categoria/<slug>")
     def category(slug: str):
