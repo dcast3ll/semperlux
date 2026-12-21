@@ -18,7 +18,7 @@
 
 ### 1.1 Estado actual de la carpeta
 
-- Repositorio git local con remoto público `https://github.com/dcast3ll/semperlux` (rama `main`). La T1 está completada (skills y `AGENTS.md`); el código de la aplicación aún no se ha escrito.
+- Repositorio git local con remoto público `https://github.com/dcast3ll/semperlux` (rama `main`). Las tareas T1 y T2 están completadas (skills, `AGENTS.md` y pipeline de datos); el código de la aplicación aún no se ha escrito.
 - `plan/plan.txt` (20 líneas): boceto con decisiones tomadas, primera entrega y tono.
 - `plan/catalogo-distribuidor-completo-77851744.csv`: 15 productos, 7 columnas, sin celdas vacías; 4 / 5 / 3 / 3 productos por categoría. El boceto lo llama `catalogo-distribuidor.csv`; el archivo real tiene el sufijo `-completo-77851744`.
 - `AGENTS.md`, `.mwgrc` y `skills-lock.json` configuran las reglas para agentes, Modern Web Guidance (Baseline `widely`, sin telemetría) y el lockfile de skills. La skill instalada vive en `.agents/skills/modern-web-guidance/` (fuera de git; se restaura con `npx skills install`).
@@ -71,7 +71,7 @@ El boceto pide decir si hay una forma mejor y explicar por qué; la decisión fi
 | --- | --- | --- | --- |
 | P1 | Incluir una API JSON de lectura en esta primera entrega (`/api/...`) | Se practica APIs desde ya y el MCP futuro consume el mismo contrato sin rehacer nada; el coste es bajo porque `catalog.py` ya expone los datos. | S8, T7 |
 | P2 | Guardar necesidades, slugs, líderes y textos de tienda en `data/categories.json` y `data/content.json` | Cumple mejor «datos separados del código»: el copy y las entradas por necesidad se editan sin tocar HTML, y un MCP puede servirlos después. | S7, T2 |
-| P3 | Conservar `features` literal y agregar `features_display` con corrección revisada solo de tildes y mayúsculas | El CSV viene sin tildes («Bateria», «segun», «autonomia», «Estacion portatil»); una tienda seria y cuidada merece ortografía correcta sin alterar cifras ni advertencias. | S7, T2 |
+| P3 | Conservar `features` literal y agregar `features_display` con corrección revisada solo de tildes y mayúsculas | Las filas MINI-* y EST-* del CSV vienen sin tildes («Bateria», «segun», «Version», «inalambrica»); las BOM-* ya las traen. Una tienda seria y cuidada merece ortografía correcta sin alterar cifras ni advertencias. | S7, T2 |
 | P4 | Crear una skill propia `semperlux-ui` además de instalar Modern Web Guidance | Es la mejor forma de aprender skills: MWG es una skill de terceros ya hecha; la propia captura tokens, tono, data y comandos para cualquier sesión futura. | S12, T9 |
 | P5 | Bloque de manuales como banda visible en `base.html` (todas las páginas) | Interpreta «bloque visible» de forma consistente con un solo parcial; no colapsado ni modal; sin enlaces porque no hay URLs en los datos. | S4 |
 | P6 | Declarar `Baseline Widely available` en `AGENTS.md` | Es el valor que MWG asume si no se configura; declararlo lo hace explícito y adecuado para público con equipos modestos. | S11, T1 |
@@ -101,7 +101,7 @@ El boceto pide decir si hay una forma mejor y explicar por qué; la decisión fi
 | Bombillo smart RGB | `bombillo-smart-rgb` | quiero luz inteligente que aguante los cortes | `BOM-SMT-001-KIT` (origen `BOM-SMT-001`) · Aqara LED Bulb T2 RGB CCT E27 (LB-L02D) | 21.99 |
 
 - **Precios:** el boceto redondea $539.99 → $540 y $21.99 → $22. El dato manda: se muestra el valor exacto de la CSV (supuesto D2).
-- **Ortografía:** el CSV no trae tildes («Estacion portatil», «Bateria», «segun», «autonomia»). Los nombres visibles usan ortografía correcta: «Estación portátil», etc. Para `features` se propone P3 (D3).
+- **Ortografía:** las filas MINI-* y EST-* no traen tildes («Bateria», «segun», «mas economico», «Version», «inalambrica»); las BOM-* ya las traen. Los nombres visibles usan ortografía correcta («Estación portátil», etc.) y `features_display` corrige solo esas tildes (P3, D3).
 - **Advertencias que no se deben quitar ni suavizar:** el texto trae salvedades como «Bateria: no publicada por el fabricante», «Descatalogado por el fabricante; precio de minorista» (EST-004), «Sin batería: no es de emergencia.» (Bombillo smart RGB) y «Rango en Venezuela: US$700 a US$1.044» (EST-005). Son parte del dato.
 - **Kit Aqara (D1):** el boceto dice «se vende como kit con hub», pero la CSV solo trae el bombillo ($21.99) y dice que requiere hub; no hay SKU, precio ni modelo de hub. El líder usa el SKU temporal `BOM-SMT-001-KIT` (origen `BOM-SMT-001`), mantiene el precio de la CSV ($21,99) y muestra la nota «Se vende como kit con hub.»; queda marcado como temporal en `data/editorial.json`.
 - **Manuales:** no hay URL ni campo de manual en la CSV; el bloque de manuales es informativo.
@@ -114,7 +114,7 @@ plan/catalogo-distribuidor-completo-77851744.csv   (original; no se modifica)
         │ copia
         ▼
 data/source/catalogo-distribuidor-completo-77851744.csv
-        │ scripts/build_data.py   (lee el CSV y data/editorial.json; salida determinista)
+        │ scripts/build_data.py   (lee el CSV, data/categories.json y data/editorial.json; salida determinista)
         ▼
 data/products.json
         +
@@ -126,6 +126,7 @@ catalog.py   →   plantillas Jinja (páginas)   y   api.py (/api)
 
 - `scripts/build_data.py` valida invariantes y termina con código distinto de cero si alguna falla: 15 productos (una salida por cada fila del CSV); 4 categorías con conteos 4/5/3/3; `sku`, `source_sku` y slug únicos; cada `leader_sku` existe y pertenece a su categoría; exactamente 4 líderes; `price_usd` numérico y mayor que 0; `image_url` y `features` no vacíos.
 - Los overrides de `data/editorial.json` se aplican por `source_sku`; pueden cambiar el `sku` comercial y agregar campos como `note` o `data_status`.
+- Cada categoría de `data/categories.json` mapea su `source_category` (texto crudo de la columna `categoria` del CSV) a `slug` y `name`; el build usa ese mapeo para `category_slug` y `category_name`.
 - `catalog.py` es la única pieza de código que lee `data/`; plantillas y API nunca abren archivos.
 
 ### 3.3 Esquemas JSON
@@ -198,12 +199,14 @@ Entrada resultante para el kit de Aqara (override de `data/editorial.json`):
     {
       "slug": "mini-ups-dc",
       "name": "Mini UPS DC",
+      "source_category": "Mini UPS DC",
       "need_title": "no me quedo sin internet",
       "leader_sku": "MINI-001"
     },
     {
       "slug": "bombillo-smart-rgb",
       "name": "Bombillo smart RGB",
+      "source_category": "Bombillo smart RGB",
       "need_title": "quiero luz inteligente que aguante los cortes",
       "leader_sku": "BOM-SMT-001-KIT"
     }
@@ -278,7 +281,7 @@ La frase de `body` proviene del boceto («todos los productos vienen con manual 
 ### S7 — Datos reproducibles y separados
 
 - Los datos viven en `data/*.json`; ningún template ni módulo web lee CSV.
-- `scripts/build_data.py` regenera `products.json` desde `data/source/` y `data/editorial.json` de forma determinista (sin marcas de tiempo) y valida las invariantes de §3.2.
+- `scripts/build_data.py` regenera `products.json` desde `data/source/`, `data/categories.json` y `data/editorial.json` de forma determinista (sin marcas de tiempo) y valida las invariantes de §3.2.
 - `features` conserva el texto original; `features_display` solo corrige ortografía (tildes y mayúsculas) con revisión; cifras, advertencias y significado quedan intactos (propuesta P3).
 - **Aceptación:** ejecutar el script genera el JSON y reporta invariantes en verde; repetir la ejecución produce el mismo archivo; el kit de Aqara queda con `sku` `BOM-SMT-001-KIT`, `source_sku` `BOM-SMT-001`, `note` y `data_status: "temporary"`.
 
@@ -475,7 +478,7 @@ semperlux/
 │   ├── content.json             # textos de tienda: bloque de manuales (manual)
 │   └── editorial.json           # overrides manuales; incluye el kit temporal de Aqara
 ├── scripts/
-│   └── build_data.py            # CSV + editorial.json -> products.json + validación
+│   └── build_data.py            # CSV + categories.json + editorial.json -> products.json + validación
 ├── templates/
 │   ├── base.html                # cabecera, bloque de manuales, pie
 │   ├── index.html
