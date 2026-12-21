@@ -22,6 +22,45 @@ MANUALS_BODY = (
     "explicados para que cualquiera los instale sin ayuda."
 )
 
+CATEGORY_EXPECTATIONS = [
+    {
+        "slug": "mini-ups-dc",
+        "name": "Mini UPS DC",
+        "leader_sku": "MINI-001",
+        "leader_name": "OLAX D8 PRO",
+        "leader_price": "$40",
+        "note": None,
+        "secondary": ["MINI-002", "MINI-003", "MINI-004"],
+    },
+    {
+        "slug": "estacion-portatil",
+        "name": "Estación portátil",
+        "leader_sku": "EST-001",
+        "leader_name": "EcoFlow RIVER 2 Max",
+        "leader_price": "$539,99",
+        "note": None,
+        "secondary": ["EST-002", "EST-003", "EST-004", "EST-005"],
+    },
+    {
+        "slug": "bombillo-recargable",
+        "name": "Bombillo recargable",
+        "leader_sku": "BOM-REC-001",
+        "leader_name": "Aimantex Bombillo recargable 12W",
+        "leader_price": "$6",
+        "note": None,
+        "secondary": ["BOM-REC-002", "BOM-REC-003"],
+    },
+    {
+        "slug": "bombillo-smart-rgb",
+        "name": "Bombillo smart RGB",
+        "leader_sku": "BOM-SMT-001-KIT",
+        "leader_name": "Aqara LED Bulb T2 RGB CCT E27 (LB-L02D)",
+        "leader_price": "$21,99",
+        "note": "Se vende como kit con hub.",
+        "secondary": ["BOM-SMT-002", "BOM-SMT-003"],
+    },
+]
+
 
 @pytest.fixture()
 def client():
@@ -100,6 +139,73 @@ def test_category_and_product_routes_resolve(client):
     assert "Aqara LED Bulb T2 RGB CCT E27 (LB-L02D)" in kit.get_data(as_text=True)
 
 
+@pytest.mark.parametrize(
+    "expected",
+    CATEGORY_EXPECTATIONS,
+    ids=[item["slug"] for item in CATEGORY_EXPECTATIONS],
+)
+def test_category_page_shows_leader_and_secondary_products(client, expected):
+    response = client.get(f"/categoria/{expected['slug']}")
+    assert response.status_code == 200
+    html = response.get_data(as_text=True)
+
+    assert f"<title>{expected['name']} · SemperLux</title>" in html
+    assert f'<h1 class="page-title">{expected["name"]}</h1>' in html
+    assert 'class="back-link" href="/"' in html
+    assert "Volver al inicio" in html
+
+    # One featured leader block with name, visible USD price and note if any.
+    assert html.count('class="leader-link"') == 1
+    leader_start = html.index('class="leader-link"')
+    leader_html = html[leader_start:html.index("</section>", leader_start)]
+    assert f'href="/producto/{expected["leader_sku"]}"' in leader_html
+    assert expected["leader_name"] in leader_html
+    assert f'class="leader-price">{expected["leader_price"]}</p>' in leader_html
+    assert "Ver detalles" in leader_html
+    if expected["note"]:
+        assert f'class="leader-note">{expected["note"]}</p>' in leader_html
+    else:
+        assert 'class="leader-note"' not in html
+
+    # Secondary products: one discreet card each, leader not repeated.
+    assert html.count('class="product-card-link"') == len(expected["secondary"])
+    assert html.count('class="product-card"') == len(expected["secondary"])
+    product_list_html = html.split('class="product-list"', 1)[1]
+    assert f'href="/producto/{expected["leader_sku"]}"' not in product_list_html
+    positions = []
+    for sku in expected["secondary"]:
+        assert f'href="/producto/{sku}"' in product_list_html
+        positions.append(product_list_html.index(f'href="/producto/{sku}"'))
+    assert positions == sorted(positions)
+    assert html.count(f'href="/producto/{expected["leader_sku"]}"') == 1
+
+
+def test_category_images_priority_and_lazy_loading(client):
+    html = client.get("/categoria/estacion-portatil").get_data(as_text=True)
+    leader_start = html.index('class="leader-link"')
+    leader_html = html[leader_start:html.index("</section>", leader_start)]
+    assert 'alt="EcoFlow RIVER 2 Max"' in leader_html
+    assert 'fetchpriority="high"' in leader_html
+    assert 'loading="lazy"' not in leader_html
+
+    product_list_html = html.split('class="product-list"', 1)[1]
+    assert product_list_html.count('loading="lazy"') == 4
+    for name in (
+        "EcoFlow RIVER 2 Pro",
+        "EcoFlow DELTA 2",
+        "BLUETTI EB3A",
+        "BLUETTI AC180",
+    ):
+        assert f'alt="{name}"' in product_list_html
+
+
+def test_every_category_link_opens_its_product_page(client):
+    for expected in CATEGORY_EXPECTATIONS:
+        for sku in [expected["leader_sku"], *expected["secondary"]]:
+            response = client.get(f"/producto/{sku}")
+            assert response.status_code == 200, sku
+
+
 def test_unknown_category_product_and_route_return_404(client):
     for path in ("/categoria/no-existe", "/producto/NO-EXISTE", "/ruta-inexistente"):
         response = client.get(path)
@@ -138,9 +244,21 @@ def test_static_css_is_served_with_layers_and_tokens(client):
         ".need-card-title",
         ".manuals-band",
         ".visually-hidden",
+        ".back-link",
+        ".leader-link",
+        ".leader-image",
+        ".leader-price",
+        ".leader-note",
+        ".product-list",
+        ".product-card-link",
+        ".product-card-image",
+        ".product-card-title",
+        ".product-card-price",
     ):
         assert selector in css
     assert "@media (min-width: 48rem)" in css
+    assert "aspect-ratio: 4 / 3" in css
+    assert "object-fit: contain" in css
     # No Tailwind, generated CSS markers or universal resets.
     assert "tailwind" not in css.lower()
     assert "* {" not in css

@@ -3,6 +3,19 @@
 {% block title %}{{ category.name }} · SemperLux{% endblock %}
 
 {% block content %}
-{# T5: líder destacado arriba y resto de la categoría debajo. #}
+<p class="back-link-row"><a class="back-link" href="{{ url_for('index') }}"><span aria-hidden="true">←</span> Volver al inicio</a></p>
 <h1 class="page-title">{{ category.name }}</h1>
+
+{% include "partials/leader.html" %}
+
+{% if products %}
+<section class="category-more" aria-labelledby="more-title">
+  <h2 class="section-title" id="more-title">Más opciones</h2>
+  <ul class="product-list">
+    {% for product in products %}
+    {% include "partials/product_card.html" %}
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
 {% endblock %}

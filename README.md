@@ -4,7 +4,7 @@ Tienda ficticia de productos de energía (mini UPS, estaciones portátiles y bom
 
 ## Estado
 
-En construcción. T1–T4 completadas (skills, datos, esqueleto Flask e inicio por necesidad); las pantallas de categoría y ficha están en curso. La planificación vive en [`specifications.md`](./specifications.md) y las reglas para agentes en [`AGENTS.md`](./AGENTS.md).
+En construcción. T1–T5 completadas (skills, datos, esqueleto Flask, inicio por necesidad y página de categoría); la ficha de producto está en curso. La planificación vive en [`specifications.md`](./specifications.md) y las reglas para agentes en [`AGENTS.md`](./AGENTS.md).
 
 ## Stack previsto
 

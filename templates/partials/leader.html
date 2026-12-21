@@ -1,0 +1,16 @@
+<section class="leader-section" aria-labelledby="leader-title">
+  <a class="leader-link" href="{{ url_for('product', sku=leader.sku) }}">
+    <article class="leader">
+      <img class="leader-image" src="{{ leader.image_url }}" alt="{{ leader.brand }} {{ leader.model }}" fetchpriority="high" decoding="async">
+      <div class="leader-body">
+        <p class="leader-kicker">Destacado</p>
+        <h2 class="leader-title" id="leader-title">{{ leader.brand }} {{ leader.model }}</h2>
+        <p class="leader-price">{{ leader.price_usd | usd }}</p>
+        {% if leader.note %}
+        <p class="leader-note">{{ leader.note }}</p>
+        {% endif %}
+        <p class="leader-cta"><span class="button">Ver detalles</span></p>
+      </div>
+    </article>
+  </a>
+</section>

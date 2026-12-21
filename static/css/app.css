@@ -353,6 +353,194 @@
     font-size: var(--text-base);
     line-height: var(--leading-base);
   }
+
+  .back-link-row {
+    margin-block-end: var(--space-2);
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--touch-target);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: var(--leading-sm);
+  }
+
+  .leader-section {
+    margin-block-start: var(--space-8);
+  }
+
+  .leader-link {
+    display: block;
+    color: var(--color-ink);
+    text-decoration: none;
+    border-radius: var(--radius-lg);
+  }
+
+  .leader {
+    display: grid;
+    gap: var(--space-6);
+    padding: var(--space-6);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+
+  .leader-link:hover .leader {
+    border-color: var(--color-brand);
+  }
+
+  .leader-image {
+    inline-size: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    background-color: var(--color-paper);
+    border-radius: var(--radius-md);
+  }
+
+  .leader-body {
+    display: grid;
+    gap: var(--space-4);
+    align-content: center;
+    justify-items: start;
+  }
+
+  .leader-kicker {
+    color: var(--color-accent);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: var(--leading-sm);
+  }
+
+  .leader-title {
+    color: var(--color-ink);
+    font-size: clamp(var(--text-xl), calc(var(--text-base) + 2.5vw), var(--text-2xl));
+    line-height: var(--leading-2xl);
+  }
+
+  .leader-price {
+    color: var(--color-ink);
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    line-height: var(--leading-3xl);
+  }
+
+  .leader-note {
+    padding: var(--space-1) var(--space-3);
+    background-color: var(--color-accent-soft);
+    color: var(--color-accent);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: var(--leading-sm);
+  }
+
+  .leader-cta {
+    margin-block-start: var(--space-2);
+  }
+
+  .leader-link:hover .leader-title {
+    color: var(--color-brand-strong);
+  }
+
+  .leader-link:hover .button {
+    background-color: var(--color-brand-strong);
+  }
+
+  .category-more {
+    margin-block-start: var(--section-gap);
+  }
+
+  .section-title {
+    margin-block-end: var(--space-6);
+    color: var(--color-ink);
+    font-size: var(--text-xl);
+    line-height: var(--leading-xl);
+  }
+
+  .product-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .product-list > li {
+    display: grid;
+  }
+
+  .product-card-link {
+    display: block;
+    block-size: 100%;
+    color: var(--color-ink);
+    text-decoration: none;
+    border-radius: var(--radius-md);
+  }
+
+  .product-card {
+    display: grid;
+    grid-template-columns: var(--space-24) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: var(--space-4);
+    row-gap: var(--space-2);
+    align-content: start;
+    block-size: 100%;
+    padding: var(--space-4);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  .product-card-link:hover .product-card {
+    border-color: var(--color-brand);
+  }
+
+  .product-card-image {
+    grid-row: 1 / span 2;
+    grid-column: 1;
+    inline-size: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    background-color: var(--color-paper);
+    border-radius: var(--radius-sm);
+  }
+
+  .product-card-title {
+    grid-column: 2;
+    color: var(--color-ink);
+    font-size: var(--text-base);
+    font-weight: 600;
+    line-height: var(--leading-base);
+  }
+
+  .product-card-link:hover .product-card-title {
+    color: var(--color-brand-strong);
+  }
+
+  .product-card-price {
+    grid-column: 2;
+    color: var(--color-ink);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    line-height: var(--leading-lg);
+  }
+
+  @media (min-width: 48rem) {
+    .leader {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: var(--space-8);
+      padding: var(--space-8);
+      align-items: center;
+    }
+
+    .product-list {
+      gap: var(--space-6);
+    }
+  }
 }
 
 @layer utilities {

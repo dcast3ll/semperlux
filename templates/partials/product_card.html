@@ -1,0 +1,9 @@
+<li>
+  <a class="product-card-link" href="{{ url_for('product', sku=product.sku) }}">
+    <article class="product-card">
+      <img class="product-card-image" src="{{ product.image_url }}" alt="{{ product.brand }} {{ product.model }}" loading="lazy" decoding="async">
+      <h3 class="product-card-title">{{ product.brand }} {{ product.model }}</h3>
+      <p class="product-card-price">{{ product.price_usd | usd }}</p>
+    </article>
+  </a>
+</li>
