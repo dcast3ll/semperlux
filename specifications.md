@@ -18,7 +18,7 @@
 
 ### 1.1 Estado actual de la carpeta
 
-- Repositorio git local con remoto público `https://github.com/dcast3ll/semperlux` (rama `main`). Las tareas T1 a T7 están completadas (skills, `AGENTS.md`, pipeline de datos, esqueleto Flask con tokens, las tres pantallas y la API JSON de lectura); quedan pendientes la verificación final (T8) y la skill propia con el README completo (T9).
+- Repositorio git local con remoto público `https://github.com/dcast3ll/semperlux` (rama `main`). Las tareas T1 a T8 están completadas (skills, `AGENTS.md`, pipeline de datos, esqueleto Flask con tokens, las tres pantallas, la API JSON de lectura y la verificación final); queda pendiente la skill propia con el README completo (T9).
 - `plan/plan.txt` (20 líneas): boceto con decisiones tomadas, primera entrega y tono.
 - `plan/catalogo-distribuidor-completo-77851744.csv`: 15 productos, 7 columnas, sin celdas vacías; 4 / 5 / 3 / 3 productos por categoría. El boceto lo llama `catalogo-distribuidor.csv`; el archivo real tiene el sufijo `-completo-77851744`.
 - `AGENTS.md`, `.mwgrc` y `skills-lock.json` configuran las reglas para agentes, Modern Web Guidance (Baseline `widely`, sin telemetría) y el lockfile de skills. La skill instalada vive en `.agents/skills/modern-web-guidance/` (fuera de git; se restaura con `npx skills install`).
@@ -502,7 +502,8 @@ semperlux/
 │   ├── test_data.py             # invariantes de datos
 │   ├── test_catalog.py          # capa de acceso a datos (catalog.py)
 │   ├── test_routes.py           # páginas HTML
-│   └── test_api.py              # contrato de la API JSON
+│   ├── test_api.py              # contrato de la API JSON
+│   └── test_accessibility.py    # estructura, alt, foco, ids y contraste AA
 └── plan/                        # boceto original; no se modifica
     ├── plan.txt
     └── catalogo-distribuidor-completo-77851744.csv

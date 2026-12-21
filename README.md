@@ -4,7 +4,7 @@ Tienda ficticia de productos de energía (mini UPS, estaciones portátiles y bom
 
 ## Estado
 
-En construcción. T1–T7 completadas: skills, datos, esqueleto Flask, las tres pantallas (inicio por necesidad, categoría y ficha de producto) y la API JSON de lectura. Quedan pendientes la verificación final (T8) y la skill propia con el README completo (T9). La planificación vive en [`specifications.md`](./specifications.md) y las reglas para agentes en [`AGENTS.md`](./AGENTS.md).
+En construcción. T1–T8 completadas: skills, datos, esqueleto Flask, las tres pantallas (inicio por necesidad, categoría y ficha de producto), la API JSON de lectura y la verificación final. Queda pendiente la skill propia con el README completo (T9). La planificación vive en [`specifications.md`](./specifications.md) y las reglas para agentes en [`AGENTS.md`](./AGENTS.md).
 
 ## Stack
 
