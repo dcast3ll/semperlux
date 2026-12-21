@@ -93,12 +93,12 @@ El boceto pide decir si hay una forma mejor y explicar por qué; la decisión fi
 - **Conteo:** 15 productos — Mini UPS DC 4, Estación portátil 5, Bombillo recargable 3, Bombillo smart RGB 3. SKU únicos (`MINI-001..004`, `EST-001..005`, `BOM-REC-001..003`, `BOM-SMT-001..003`). Ninguna celda vacía.
 - **Líderes en los datos:**
 
-| Categoría visible | slug | Necesidad (texto exacto del boceto) | Líder (sku y nombre) | Precio CSV |
+| Categoría visible | slug | Necesidad (copy vigente) | Líder (sku y nombre) | Precio CSV |
 | --- | --- | --- | --- | --- |
-| Mini UPS DC | `mini-ups-dc` | no me quedo sin internet | `MINI-001` · OLAX D8 PRO | 40.00 |
-| Estación portátil | `estacion-portatil` | no se me daña la nevera | `EST-001` · EcoFlow RIVER 2 Max | 539.99 |
-| Bombillo recargable | `bombillo-recargable` | no me quedo a oscuras | `BOM-REC-001` · Aimantex Bombillo recargable 12W | 6.00 |
-| Bombillo smart RGB | `bombillo-smart-rgb` | quiero luz inteligente que aguante los cortes | `BOM-SMT-001-KIT` (origen `BOM-SMT-001`) · Aqara LED Bulb T2 RGB CCT E27 (LB-L02D) | 21.99 |
+| Mini UPS DC | `mini-ups-dc` | Siga conectado en todo momento | `MINI-001` · OLAX D8 PRO | 40.00 |
+| Estación portátil | `estacion-portatil` | Mantenga sus equipos con energía | `EST-001` · EcoFlow RIVER 2 Max | 539.99 |
+| Bombillo recargable | `bombillo-recargable` | Ilumine su hogar cuando lo necesite | `BOM-REC-001` · Aimantex Bombillo recargable 12W | 6.00 |
+| Bombillo smart RGB | `bombillo-smart-rgb` | Disfrute de luz inteligente en su hogar | `BOM-SMT-001-KIT` (origen `BOM-SMT-001`) · Aqara LED Bulb T2 RGB CCT E27 (LB-L02D) | 21.99 |
 
 - **Precios:** el boceto redondea $539.99 → $540 y $21.99 → $22. El dato manda: se muestra el valor exacto de la CSV (supuesto D2).
 - **Ortografía:** las filas MINI-* y EST-* no traen tildes («Bateria», «segun», «mas economico», «Version», «inalambrica»); las BOM-* ya las traen. Los nombres visibles usan ortografía correcta («Estación portátil», etc.) y `features_display` corrige solo esas tildes (P3, D3).
@@ -200,14 +200,14 @@ Entrada resultante para el kit de Aqara (override de `data/editorial.json`):
       "slug": "mini-ups-dc",
       "name": "Mini UPS DC",
       "source_category": "Mini UPS DC",
-      "need_title": "no me quedo sin internet",
+      "need_title": "Siga conectado en todo momento",
       "leader_sku": "MINI-001"
     },
     {
       "slug": "bombillo-smart-rgb",
       "name": "Bombillo smart RGB",
       "source_category": "Bombillo smart RGB",
-      "need_title": "quiero luz inteligente que aguante los cortes",
+      "need_title": "Disfrute de luz inteligente en su hogar",
       "leader_sku": "BOM-SMT-001-KIT"
     }
   ]
@@ -237,7 +237,7 @@ La frase de `body` proviene del boceto («todos los productos vienen con manual 
 ### S1 — Inicio por necesidad
 
 - Ruta `/`.
-- Muestra exactamente cuatro entradas, una por necesidad, en el orden del boceto. Título en sentence case: «No me quedo sin internet», «No se me daña la nevera», «No me quedo a oscuras», «Quiero luz inteligente que aguante los cortes».
+- Muestra exactamente cuatro entradas, una por necesidad, en este orden: «Siga conectado en todo momento» (Mini UPS DC), «Mantenga sus equipos con energía» (Estación portátil), «Ilumine su hogar cuando lo necesite» (Bombillo recargable) y «Disfrute de luz inteligente en su hogar» (Bombillo smart RGB). Es el copy positivo y formal aprobado por el responsable; sustituye a las frases del boceto.
 - Cada entrada enlaza a su categoría: `/categoria/mini-ups-dc`, `/categoria/estacion-portatil`, `/categoria/bombillo-recargable`, `/categoria/bombillo-smart-rgb`.
 - El inicio no lista productos individuales ni el catálogo completo; puede mostrar el nombre de la categoría como apoyo discreto.
 - **Aceptación:** 4 enlaces en orden, todos con respuesta 200; navegables con teclado; sin scroll horizontal desde 360 px.
@@ -275,7 +275,7 @@ La frase de `body` proviene del boceto («todos los productos vienen con manual 
 - Reglas del boceto, literales: «gente sencilla, no lujo. Se habla del problema, no de la ficha técnica. Nada de casas espectaculares.» «Formal, con un toque mínimo de cercanía. Trato de usted, frases completas y cuidadas, sin coloquialismos ni chistes. La cercanía se nota en que le hablamos del problema real del cliente, no en confianzas ni en diminutivos.»
 - Español correcto con tildes y signos de puntuación.
 - No inventar datos, precios, promesas, stock, manuales ni URLs. No convertir advertencias del dato en afirmaciones de marketing.
-- Las frases exactas del boceto (las cuatro necesidades y el mensaje de manuales) se muestran sin cambiar su contenido; en pantalla van en sentence case.
+- Los textos de las cuatro necesidades son los de S1 (copy positivo y formal aprobado por el responsable; sustituye a las frases del boceto) y se muestran tal cual. El mensaje de manuales proviene del boceto y se conserva en sentence case.
 - **Aceptación:** revisión de copy contra esta lista; sin voseo, coloquialismos ni diminutivos; las cadenas exactas presentes.
 
 ### S7 — Datos reproducibles y separados

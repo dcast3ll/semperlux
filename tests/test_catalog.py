@@ -16,10 +16,10 @@ def test_get_categories_returns_home_order():
     categories = catalog.get_categories()
     assert [category["slug"] for category in categories] == EXPECTED_SLUGS
     assert [category["need_title"] for category in categories] == [
-        "no me quedo sin internet",
-        "no se me daña la nevera",
-        "no me quedo a oscuras",
-        "quiero luz inteligente que aguante los cortes",
+        "Siga conectado en todo momento",
+        "Mantenga sus equipos con energía",
+        "Ilumine su hogar cuando lo necesite",
+        "Disfrute de luz inteligente en su hogar",
     ]
 
 

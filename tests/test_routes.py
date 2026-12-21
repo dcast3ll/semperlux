@@ -7,13 +7,13 @@ import pytest
 import app as app_module
 
 EXPECTED_NEED_ENTRIES = [
-    ("/categoria/mini-ups-dc", "Mini UPS DC", "No me quedo sin internet"),
-    ("/categoria/estacion-portatil", "Estación portátil", "No se me daña la nevera"),
-    ("/categoria/bombillo-recargable", "Bombillo recargable", "No me quedo a oscuras"),
+    ("/categoria/mini-ups-dc", "Mini UPS DC", "Siga conectado en todo momento"),
+    ("/categoria/estacion-portatil", "Estación portátil", "Mantenga sus equipos con energía"),
+    ("/categoria/bombillo-recargable", "Bombillo recargable", "Ilumine su hogar cuando lo necesite"),
     (
         "/categoria/bombillo-smart-rgb",
         "Bombillo smart RGB",
-        "Quiero luz inteligente que aguante los cortes",
+        "Disfrute de luz inteligente en su hogar",
     ),
 ]
 
@@ -155,10 +155,9 @@ def test_usd_filter_formats_spanish_style():
     assert app_module.format_usd(1134.5) == "$1.134,50"
 
 
-def test_sentence_case_filter_only_capitalizes_first_letter():
-    assert app_module.sentence_case("no me quedo sin internet") == "No me quedo sin internet"
-    assert (
-        app_module.sentence_case("quiero luz inteligente que aguante los cortes")
-        == "Quiero luz inteligente que aguante los cortes"
-    )
-    assert app_module.sentence_case("") == ""
+def test_need_titles_use_positive_formal_copy(client):
+    html = client.get("/").get_data(as_text=True)
+    for _, _, title in EXPECTED_NEED_ENTRIES:
+        assert title in html
+        assert not title.casefold().startswith("no ")
+        assert "nevera" not in title.casefold()

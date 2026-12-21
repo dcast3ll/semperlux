@@ -5,28 +5,28 @@
       "slug": "mini-ups-dc",
       "name": "Mini UPS DC",
       "source_category": "Mini UPS DC",
-      "need_title": "no me quedo sin internet",
+      "need_title": "Siga conectado en todo momento",
       "leader_sku": "MINI-001"
     },
     {
       "slug": "estacion-portatil",
       "name": "Estación portátil",
       "source_category": "Estacion portatil",
-      "need_title": "no se me daña la nevera",
+      "need_title": "Mantenga sus equipos con energía",
       "leader_sku": "EST-001"
     },
     {
       "slug": "bombillo-recargable",
       "name": "Bombillo recargable",
       "source_category": "Bombillo recargable",
-      "need_title": "no me quedo a oscuras",
+      "need_title": "Ilumine su hogar cuando lo necesite",
       "leader_sku": "BOM-REC-001"
     },
     {
       "slug": "bombillo-smart-rgb",
       "name": "Bombillo smart RGB",
       "source_category": "Bombillo smart RGB",
-      "need_title": "quiero luz inteligente que aguante los cortes",
+      "need_title": "Disfrute de luz inteligente en su hogar",
       "leader_sku": "BOM-SMT-001-KIT"
     }
   ]

@@ -15,10 +15,10 @@ DATA = ROOT / "data"
 BUILD_SCRIPT = ROOT / "scripts" / "build_data.py"
 
 EXPECTED_NEEDS = [
-    ("mini-ups-dc", "no me quedo sin internet", "MINI-001"),
-    ("estacion-portatil", "no se me daña la nevera", "EST-001"),
-    ("bombillo-recargable", "no me quedo a oscuras", "BOM-REC-001"),
-    ("bombillo-smart-rgb", "quiero luz inteligente que aguante los cortes", "BOM-SMT-001-KIT"),
+    ("mini-ups-dc", "Siga conectado en todo momento", "MINI-001"),
+    ("estacion-portatil", "Mantenga sus equipos con energía", "EST-001"),
+    ("bombillo-recargable", "Ilumine su hogar cuando lo necesite", "BOM-REC-001"),
+    ("bombillo-smart-rgb", "Disfrute de luz inteligente en su hogar", "BOM-SMT-001-KIT"),
 ]
 
 
