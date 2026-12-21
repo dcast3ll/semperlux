@@ -4,9 +4,10 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from flask import Flask, abort, render_template
+from flask import Flask, abort, render_template, request
 
 import catalog
+from api import api_bp, json_response
 
 
 def format_usd(value: int | float) -> str:
@@ -21,7 +22,9 @@ def format_usd(value: int | float) -> str:
 
 def create_app() -> Flask:
     app = Flask(__name__)
+    app.json.ensure_ascii = False
     app.add_template_filter(format_usd, "usd")
+    app.register_blueprint(api_bp)
 
     @app.context_processor
     def inject_manuals() -> dict[str, dict[str, str]]:
@@ -58,6 +61,8 @@ def create_app() -> Flask:
 
     @app.errorhandler(404)
     def not_found(_error):
+        if request.path == "/api" or request.path.startswith("/api/"):
+            return json_response({"error": "not_found"}, 404)
         return render_template("404.html"), 404
 
     return app
