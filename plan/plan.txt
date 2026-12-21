@@ -1,0 +1,20 @@
+Voy a construir SemperLux, una tienda ficticia de productos de energía: mini UPS, estaciones portátiles, bombillos recargables y bombillos smart RGB. Es un proyecto de aprendizaje, quiero practicar APIs, MCP y Tailwind, no un e-commerce real.
+
+Analiza esto y propón un plan de acción antes de tocar código. Si ves una forma mejor, dilo y explica por qué; la decisión final es mía. Si ya hay algo de este proyecto en la carpeta.
+
+Decisiones ya tomadas:
+- Backend en Python con Flask y los datos en archivos JSON. Sin base de datos por ahora.
+- Frontend con Tailwind instalado con el CLI standalone, sin Node. Antes de escribir clases, define tokens: paleta, escala de tipos y espacios.
+- Los datos están en el CSV catalogo-distribuidor.csv, con siete columnas: categoria, sku, marca, modelo, precio_usd, imagen_url y features. Cuatro categorías: Mini UPS DC, Estación portátil, Bombillo recargable y Bombillo smart RGB.
+- Cada categoría tiene un producto líder que es el gancho: OLAX D8 PRO de $40, EcoFlow RIVER 2 Max de $540, Aimantex 12W de $6 y Aqara T2 de $22, que se vende como kit con hub.
+- El texto de features ya trae lo importante.
+
+Lo que quiero en esta primera entrega:
+1. Pantalla principal donde se entra por necesidad y no por producto: cuatro entradas, una por problema, no me quedo sin internet, no se me daña la nevera, no me quedo a oscuras, y quiero luz inteligente que aguante los cortes. Cada una lleva a su categoría con el líder destacado.
+2. Página de categoría: el líder grande arriba con su precio en dólares bien visible, y el resto de la categoría debajo, más discreto.
+3. Ficha de producto: foto, marca, modelo, precio y el texto de features. Sin carrito ni checkout.
+4. Un bloque visible sobre los manuales: todos los productos vienen con manual escrito y en video, explicados para que cualquiera los instale sin ayuda.
+5. Estructura de carpetas clara, con los datos separados del código, para que después le montemos un MCP encima.
+
+Tono: gente sencilla, no lujo. Se habla del problema, no de la ficha técnica. Nada de casas espectaculares.
+Formal, con un toque mínimo de cercanía. Trato de usted, frases completas y cuidadas, sin coloquialismos ni chistes. La cercanía se nota en que le hablamos del problema real del cliente, no en confianzas ni en diminutivos. Nada de lujo ni de casas espectaculares: se siente una tienda seria que trata bien a la gente.

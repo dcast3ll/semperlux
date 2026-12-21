@@ -1,0 +1,15 @@
+# Local AI runtime state
+.atl/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Environment
+.env
+.env.*
+
+# Installed agent skills (restore with: npx skills install)
+.agents/skills/
