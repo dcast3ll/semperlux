@@ -161,6 +161,8 @@ def test_css_keeps_visible_focus_and_skip_link_styles():
     assert ".skip-link:focus-visible" in css
     assert "outline: none" not in css
     assert "min-height: var(--touch-target)" in css
+    assert "@media (prefers-reduced-motion: no-preference)" in css
+    assert "@supports (background: linear-gradient(in oklab, white, black))" in css
 
 
 def _luminance(hex_color: str) -> float:
@@ -194,6 +196,13 @@ def test_palette_pairs_meet_wcag_aa_contrast():
         ("surface", "brand", 4.5),
         ("accent", "accent-soft", 4.5),
         ("accent", "surface", 4.5),
+        ("accent", "paper", 4.5),
+        ("muted", "accent-soft", 4.5),
+        ("surface", "ink", 7.0),
+        ("accent-bright", "ink", 7.0),
+        ("ink", "accent-bright", 7.0),
+        ("ink", "accent-bright-strong", 7.0),
+        ("on-dark-muted", "ink", 4.5),
         ("danger", "paper", 4.5),
     ]
     for foreground, background, minimum in pairs:

@@ -1,6 +1,16 @@
 <section class="manuals-band" aria-labelledby="manuals-title">
   <div class="container manuals-band-inner">
-    <h2 class="manuals-band-title" id="manuals-title">{{ manuals.title }}</h2>
-    <p class="manuals-band-text">{{ manuals.body }}</p>
+    <span class="manuals-band-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+        <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/>
+        <path d="M4 5.5v16"/>
+        <path d="M9 8h7"/>
+        <path d="M9 12h7"/>
+      </svg>
+    </span>
+    <div class="manuals-band-content">
+      <h2 class="manuals-band-title" id="manuals-title">{{ manuals.title }}</h2>
+      <p class="manuals-band-text">{{ manuals.body }}</p>
+    </div>
   </div>
 </section>

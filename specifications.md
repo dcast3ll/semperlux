@@ -18,7 +18,7 @@
 
 ### 1.1 Estado actual de la carpeta
 
-- Repositorio git local con remoto público `https://github.com/dcast3ll/semperlux` (rama `main`). Primera entrega completada: T1 a T9 (skills, `AGENTS.md`, pipeline de datos, esqueleto Flask con tokens, las tres pantallas, la API JSON de lectura, la verificación final y la skill propia con el README completo).
+- Repositorio git local con remoto público `https://github.com/dcast3ll/semperlux` (rama `main`). Primera entrega completada: T1 a T9 (skills, `AGENTS.md`, pipeline de datos, esqueleto Flask con tokens, las tres pantallas, la API JSON de lectura, la verificación final y la skill propia con el README completo). Además se aplicó la dirección visual «Foco de luz», inspirada en la plantilla electme y adaptada al tono: cabecera y pie en tinta, CTA y precio del líder en ámbar brillante, bloque líder con foco cálido y tarjetas limpias con realce.
 - `plan/plan.txt` (20 líneas): boceto con decisiones tomadas, primera entrega y tono.
 - `plan/catalogo-distribuidor-completo-77851744.csv`: 15 productos, 7 columnas, sin celdas vacías; 4 / 5 / 3 / 3 productos por categoría. El boceto lo llama `catalogo-distribuidor.csv`; el archivo real tiene el sufijo `-completo-77851744`.
 - `AGENTS.md`, `.mwgrc` y `skills-lock.json` configuran las reglas para agentes, Modern Web Guidance (Baseline `widely`, sin telemetría) y el lockfile de skills. La skill instalada vive en `.agents/skills/modern-web-guidance/` (fuera de git; se restaura con `npx skills install`).
@@ -335,22 +335,38 @@ La frase de `body` proviene del boceto («todos los productos vienen con manual 
 
 ## 5. Diseño visual y tokens
 
-**Principios:** tienda seria y cercana; fondo cálido tipo papel, superficies blancas, tinta azul grafito, un verde azulado profundo para confianza y acción, y un ámbar («luz») solo como acento. Nada de dorados ni negros de lujo ni imágenes de casas: la foto del producto manda. El precio del líder es el elemento más visible de la categoría. Un solo tema claro.
+**Principios (dirección «Foco de luz»):** tienda seria y cercana con un gesto visual más llamativo, inspirado en la plantilla electme y adaptado a nuestro tono. Base papel cálida; cabecera y pie en tinta azul grafito; bloque líder sobre tinta con la foto del producto en un foco de luz cálido; CTA principal y precio del líder en ámbar brillante (`--color-accent-bright`) con texto en tinta; el ámbar oscuro (`--color-accent`) se usa sobre fondos claros (precio de ficha, subrayado de sección, acentos). Tarjetas claras con degradado cálido sutil y realce al pasar el cursor. Nada de urgencia falsa, popups, dorados ni negros de lujo ni imágenes de casas: la foto del producto manda. El precio del líder es el elemento más visible de la categoría. Un solo tema claro.
 
 **Paleta propuesta** (custom properties en `@layer tokens`; contrastes AA verificados el 2026-12-21; se ajustan si la comprobación visual lo pide):
 
 | Token | Valor | Uso |
 | --- | --- | --- |
 | `--color-paper` | `#F7F5F0` | Fondo de página |
-| `--color-surface` | `#FFFFFF` | Tarjetas, cabecera, bloque de manuales |
-| `--color-ink` | `#1F2933` | Texto principal, títulos, precio |
+| `--color-surface` | `#FFFFFF` | Tarjetas, panel de manuales y superficies |
+| `--color-ink` | `#1F2933` | Texto principal, títulos, cabecera, pie y bloque líder |
 | `--color-muted` | `#52606D` | Texto secundario y metadatos |
 | `--color-border` | `#D8D2C4` | Bordes y separadores |
-| `--color-brand` | `#0E5A6B` | Enlaces, foco y énfasis de acción |
-| `--color-brand-strong` | `#0A4452` | Hover y activo |
-| `--color-accent` | `#B45309` | Acento «luz»: insignia de líder y detalles |
-| `--color-accent-soft` | `#FDF3DC` | Fondo suave para el acento |
+| `--color-brand` | `#0E5A6B` | Enlaces, foco en superficies claras y hover de tarjetas |
+| `--color-brand-strong` | `#0A4452` | Hover de enlaces y títulos de tarjeta |
+| `--color-accent` | `#B45309` | Ámbar oscuro: precio en fondos claros, subrayado de sección, índice y detalles sobre claro |
+| `--color-accent-soft` | `#FDF3DC` | Fondo cálido de manuales y paradas de degradado |
+| `--color-accent-bright` | `#F6C453` | Ámbar brillante: CTA principal, precio del líder, «Destacado» y foco sobre tinta |
+| `--color-accent-bright-strong` | `#EAB13A` | Hover y activo del CTA |
+| `--color-on-dark-muted` | `#C7D0D9` | Texto secundario sobre tinta (pie) |
 | `--color-danger` | `#B42318` | Errores |
+
+**Luz, profundidad y movimiento** (custom properties en `@layer tokens`; la interpolación usa `in oklab` con `@supports` y degradado de reserva sin él):
+
+| Token | Valor | Uso |
+| --- | --- | --- |
+| `--gradient-card` | `linear-gradient(140deg, surface → #FFF8E8 → accent-soft)` | Fondo de las tarjetas de necesidad |
+| `--gradient-spotlight` | `radial-gradient(circle at 50% 45%, #FFFDF7 → accent-soft → paper)` | Foco de luz en la imagen del líder y de la ficha |
+| `--shadow-card` | Dos sombras suaves en capas | Tarjetas, líder, ficha y panel de características |
+| `--shadow-card-hover` | Dos sombras elevadas en capas | Hover de tarjetas y líder |
+| `--shadow-glow` | `0 0 14px rgb(246 196 83 / 0.75)` | Punto de marca e icono de manuales |
+| `--motion-fast` | `150ms` | Duración de transiciones hover y press |
+| `--motion-ease` | `ease-out` | Curva de transiciones |
+| `--in-oklab` | `in oklab` vía `@supports`; vacío como reserva | Interpolación de degradados |
 
 **Escala tipográfica** (una sola familia del sistema; sin fuentes externas):
 
@@ -450,7 +466,9 @@ Ritmo sugerido: márgenes laterales con `--gutter`; separación entre secciones 
 }
 ```
 
-Antes de definir tokens o arquitectura CSS, consultar en MWG las guías `css`, `design-token-reactivity`, `responsive-design` y `accessibility`.
+La implementación vigente añade a `@layer tokens` los tokens de luz, profundidad y movimiento (`--gradient-*`, `--shadow-*`, `--motion-*`, `--in-oklab` con `@supports`) y aplica la dirección «Foco de luz»: cabecera y pie en tinta, bloque líder y foco de la ficha con degradado cálido, CTA en ámbar brillante, subrayado de sección, índice decorativo en las tarjetas de necesidad, icono en el bloque de manuales y transiciones de 150 ms solo con `prefers-reduced-motion: no-preference`.
+
+Antes de definir tokens o arquitectura CSS, consultar en MWG las guías `css`, `design-token-reactivity`, `responsive-design`, `accessibility`, `natural-interactions` y `visual-effects`.
 
 ---
 

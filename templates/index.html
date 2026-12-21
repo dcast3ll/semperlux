@@ -9,6 +9,7 @@
       <a class="need-card-link" href="{{ url_for('category', slug=category.slug) }}">
         <article class="need-card">
           <header class="need-card-header">
+            <p class="need-card-index" aria-hidden="true">{{ "%02d" | format(loop.index) }}</p>
             <p class="need-card-category">{{ category.name }}</p>
             <h2 class="need-card-title">{{ category.need_title }}</h2>
           </header>
