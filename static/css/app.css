@@ -107,6 +107,13 @@
       #fff8e8 55%,
       var(--color-accent-soft) 100%
     );
+    --gradient-card-veil: linear-gradient(
+      90deg var(--in-oklab),
+      rgb(255 253 248 / 0.97) 0%,
+      rgb(255 253 248 / 0.95) 52%,
+      rgb(255 253 248 / 0.82) 78%,
+      rgb(255 253 248 / 0.38) 100%
+    );
     --gradient-spotlight: radial-gradient(
       circle at 50% 45% var(--in-oklab),
       #fffdf7 0%,
@@ -124,6 +131,19 @@
   @supports (background: linear-gradient(in oklab, white, black)) {
     :root {
       --in-oklab: in oklab;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    :root {
+      --gradient-card-veil: linear-gradient(
+        90deg var(--in-oklab),
+        rgb(255 253 248 / 0.98) 0%,
+        rgb(255 253 248 / 0.95) 44%,
+        rgb(255 253 248 / 0.8) 54%,
+        rgb(255 253 248 / 0.18) 68%,
+        rgb(255 253 248 / 0) 100%
+      );
     }
   }
 }
@@ -235,6 +255,12 @@
   }
 
   @media (min-width: 48rem) {
+    .need-card-header {
+      max-inline-size: 48%;
+    }
+  }
+
+  @media (min-width: 64rem) {
     .needs-list {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: var(--space-6);
@@ -347,15 +373,38 @@
   }
 
   .need-card {
+    --need-card-image: none;
     box-sizing: border-box;
     display: flex;
     block-size: 100%;
     padding: var(--space-6);
     background-color: var(--color-surface);
-    background-image: var(--gradient-card);
+    background-image:
+      var(--gradient-card-veil),
+      var(--need-card-image),
+      var(--gradient-card);
+    background-repeat: no-repeat;
+    background-position: right center;
+    background-size: cover;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-card);
+  }
+
+  .need-card[data-category="mini-ups-dc"] {
+    --need-card-image: url("../imgs/semper_card_01.jpg");
+  }
+
+  .need-card[data-category="estacion-portatil"] {
+    --need-card-image: url("../imgs/semper_card_02.jpg");
+  }
+
+  .need-card[data-category="bombillo-recargable"] {
+    --need-card-image: url("../imgs/semper_card_03.jpg");
+  }
+
+  .need-card[data-category="bombillo-smart-rgb"] {
+    --need-card-image: url("../imgs/semper_card_04.jpg");
   }
 
   .need-card-link:hover .need-card {

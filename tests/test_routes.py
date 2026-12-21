@@ -369,6 +369,35 @@ def test_static_css_is_served_with_layers_and_tokens(client):
     assert "* {" not in css
 
 
+def test_home_need_cards_use_category_background_images(client):
+    html = client.get("/").get_data(as_text=True)
+    for slug in (
+        "mini-ups-dc",
+        "estacion-portatil",
+        "bombillo-recargable",
+        "bombillo-smart-rgb",
+    ):
+        assert f'data-category="{slug}"' in html
+
+    css = client.get("/static/css/app.css").get_data(as_text=True)
+    assert "--gradient-card-veil" in css
+    for index, slug in enumerate(
+        (
+            "mini-ups-dc",
+            "estacion-portatil",
+            "bombillo-recargable",
+            "bombillo-smart-rgb",
+        ),
+        start=1,
+    ):
+        filename = f"semper_card_0{index}.jpg"
+        assert f'.need-card[data-category="{slug}"]' in css
+        assert f'url("../imgs/{filename}")' in css
+        image = client.get(f"/static/imgs/{filename}")
+        assert image.status_code == 200
+        assert image.mimetype == "image/jpeg"
+
+
 def test_card_boxes_include_padding_so_rows_do_not_overlap(client):
     css = client.get("/static/css/app.css").get_data(as_text=True)
     for selector in (".need-card {", ".product-card {"):

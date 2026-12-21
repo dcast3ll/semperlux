@@ -4,7 +4,7 @@ Tienda ficticia de productos de energía (mini UPS, estaciones portátiles y bom
 
 ## Estado
 
-Primera entrega completa (T1–T9): inicio por necesidad con los productos agrupados por categoría debajo, página de categoría con líder destacado, ficha de producto, bloque visible de manuales, API JSON de lectura y verificación final. Incluye la dirección visual «Foco de luz»: cabecera y pie en tinta, bloque líder con foco cálido, CTA en ámbar brillante y tarjetas limpias con realce al pasar el cursor. La especificación y el plan viven en [`specifications.md`](./specifications.md); las reglas para agentes, en [`AGENTS.md`](./AGENTS.md).
+Primera entrega completa (T1–T9): inicio por necesidad con los productos agrupados por categoría debajo, página de categoría con líder destacado, ficha de producto, bloque visible de manuales, API JSON de lectura y verificación final. Incluye la dirección visual «Foco de luz»: cabecera y pie en tinta, bloque líder con foco cálido, CTA en ámbar brillante, tarjetas limpias con realce al pasar el cursor y fondos ilustrados con velo en las cuatro tarjetas de necesidad (`static/imgs/semper_card_01..04.jpg`). La especificación y el plan viven en [`specifications.md`](./specifications.md); las reglas para agentes, en [`AGENTS.md`](./AGENTS.md).
 
 ## Stack
 
@@ -66,13 +66,13 @@ curl.exe http://127.0.0.1:5000/api/products/MINI-001
 ```text
 app.py         Flask y páginas        api.py       API JSON
 catalog.py     acceso a data/*.json  templates/   Jinja
-data/          CSV fuente y JSON     static/css/  app.css (capas + tokens)
+data/          CSV fuente y JSON     static/      css/ (capas + tokens) e imgs/ (fondos)
 scripts/       build_data.py         tests/       pytest
 ```
 
 ## Verificación
 
-- `python -m pytest`: 124 pruebas en verde (datos, catálogo, rutas, API, accesibilidad y contraste AA).
+- `python -m pytest`: 128 pruebas en verde (datos, catálogo, rutas, API, accesibilidad, contraste AA y fondos de las tarjetas).
 - Barrido real con Chrome headless a 320, 360, 768 y 1280 px: 84 combinaciones página/ancho sin desbordamiento horizontal.
 - `npx modern-web-guidance@latest legacy-scan .`: 0 hallazgos en HTML/CSS.
 - Teclado: el primer Tab muestra «Saltar al contenido» con foco visible.

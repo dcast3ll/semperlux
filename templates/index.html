@@ -7,7 +7,7 @@
     {% for category in categories %}
     <li>
       <a class="need-card-link" href="{{ url_for('category', slug=category.slug) }}">
-        <article class="need-card">
+        <article class="need-card" data-category="{{ category.slug }}">
           <header class="need-card-header">
             <p class="need-card-index" aria-hidden="true">{{ "%02d" | format(loop.index) }}</p>
             <p class="need-card-category">{{ category.name }}</p>

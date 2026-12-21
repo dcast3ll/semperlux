@@ -239,6 +239,7 @@ La frase de `body` proviene del boceto («todos los productos vienen con manual 
 - Ruta `/`.
 - Muestra exactamente cuatro entradas, una por necesidad, en este orden: «Siga conectado en todo momento» (Mini UPS DC), «Mantenga sus equipos con energía» (Estación portátil), «Ilumine su hogar cuando lo necesite» (Bombillo recargable) y «Disfrute de luz inteligente en su hogar» (Bombillo smart RGB). Es el copy positivo y formal aprobado por el responsable; sustituye a las frases del boceto.
 - Cada entrada enlaza a su categoría: `/categoria/mini-ups-dc`, `/categoria/estacion-portatil`, `/categoria/bombillo-recargable`, `/categoria/bombillo-smart-rgb`.
+- Cada tarjeta de necesidad lleva una ilustración de fondo decorativa propia con un velo cálido para el contraste del texto (en móvil el velo es más cubriente).
 - Debajo de las cuatro entradas muestra los productos agrupados por categoría, en el mismo orden: un bloque por categoría con su nombre como título enlazado a la página de categoría y sus productos en tarjetas compactas, con el líder primero y marcado con la insignia «Destacado». Cada tarjeta enlaza a la ficha del producto. Es un cambio aprobado por el responsable: el boceto original no listaba productos en el inicio.
 - **Aceptación:** 4 enlaces de necesidad en orden y 4 bloques de categoría en orden con sus 15 productos (4/5/3/3), líder primero y marcado, imágenes con `loading="lazy"`; todos los enlaces abren su página; navegables con teclado; sin scroll horizontal desde 360 px.
 
@@ -359,7 +360,8 @@ La frase de `body` proviene del boceto («todos los productos vienen con manual 
 
 | Token | Valor | Uso |
 | --- | --- | --- |
-| `--gradient-card` | `linear-gradient(140deg, surface → #FFF8E8 → accent-soft)` | Fondo de las tarjetas de necesidad |
+| `--gradient-card` | `linear-gradient(140deg, surface → #FFF8E8 → accent-soft)` | Fondo de reserva de las tarjetas de necesidad |
+| `--gradient-card-veil` | `linear-gradient(90deg, rgb(255 253 248 / 0.97) → … → 0)`: cubriente en móvil; se aclara desde 48rem | Velo sobre la ilustración para mantener el contraste del texto |
 | `--gradient-spotlight` | `radial-gradient(circle at 50% 45%, #FFFDF7 → accent-soft → paper)` | Foco de luz en la imagen del líder y de la ficha |
 | `--shadow-card` | Dos sombras suaves en capas | Tarjetas, líder, ficha y panel de características |
 | `--shadow-card-hover` | Dos sombras elevadas en capas | Hover de tarjetas y líder |
@@ -466,7 +468,7 @@ Ritmo sugerido: márgenes laterales con `--gutter`; separación entre secciones 
 }
 ```
 
-La implementación vigente añade a `@layer tokens` los tokens de luz, profundidad y movimiento (`--gradient-*`, `--shadow-*`, `--motion-*`, `--in-oklab` con `@supports`) y aplica la dirección «Foco de luz»: cabecera y pie en tinta, bloque líder y foco de la ficha con degradado cálido, CTA en ámbar brillante, subrayado de sección, índice decorativo en las tarjetas de necesidad, icono en el bloque de manuales y transiciones de 150 ms solo con `prefers-reduced-motion: no-preference`.
+La implementación vigente añade a `@layer tokens` los tokens de luz, profundidad y movimiento (`--gradient-*`, `--shadow-*`, `--motion-*`, `--in-oklab` con `@supports`) y aplica la dirección «Foco de luz»: cabecera y pie en tinta, bloque líder y foco de la ficha con degradado cálido, CTA en ámbar brillante, subrayado de sección, índice decorativo en las tarjetas de necesidad, icono en el bloque de manuales y transiciones de 150 ms solo con `prefers-reduced-motion: no-preference`. Cada tarjeta de necesidad usa una ilustración de fondo propia (`static/imgs/semper_card_01..04.jpg`, 900×420) asignada por `data-category`, con `--gradient-card-veil` encima para garantizar el contraste del texto; las tarjetas se disponen en una columna hasta 64rem y en dos columnas desde 64rem.
 
 Antes de definir tokens o arquitectura CSS, consultar en MWG las guías `css`, `design-token-reactivity`, `responsive-design`, `accessibility`, `natural-interactions` y `visual-effects`.
 
@@ -514,8 +516,13 @@ semperlux/
 │       ├── leader.html          # bloque destacado del líder
 │       └── manuals_block.html   # bloque visible de manuales
 ├── static/
-│   └── css/
-│       └── app.css              # CSS nativo: @layer + tokens + base + componentes (se edita)
+│   ├── css/
+│   │   └── app.css              # CSS nativo: @layer + tokens + base + componentes (se edita)
+│   └── imgs/
+│       ├── semper_card_01.jpg   # fondo de Mini UPS DC
+│       ├── semper_card_02.jpg   # fondo de Estación portátil
+│       ├── semper_card_03.jpg   # fondo de Bombillo recargable
+│       └── semper_card_04.jpg   # fondo de Bombillo smart RGB
 ├── tests/
 │   ├── test_data.py             # invariantes de datos
 │   ├── test_catalog.py          # capa de acceso a datos (catalog.py)
