@@ -369,6 +369,13 @@ def test_static_css_is_served_with_layers_and_tokens(client):
     assert "* {" not in css
 
 
+def test_card_boxes_include_padding_so_rows_do_not_overlap(client):
+    css = client.get("/static/css/app.css").get_data(as_text=True)
+    for selector in (".need-card {", ".product-card {"):
+        block = css.split(selector, 1)[1].split("}", 1)[0]
+        assert "box-sizing: border-box;" in block, selector
+
+
 def test_usd_filter_formats_spanish_style():
     assert app_module.format_usd(40) == "$40"
     assert app_module.format_usd(6) == "$6"
